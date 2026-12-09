@@ -1,0 +1,66 @@
+---
+// Dev-only stress-test harness: /dev/break-ui/{demo,worst,empty,one,many}
+// getStaticPaths returns nothing in production builds, so this never ships.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Container from '../../../components/Container.astro';
+import ProjectCard from '../../../components/ProjectCard.astro';
+import ServiceCard from '../../../components/ServiceCard.astro';
+import CertBadge from '../../../components/CertBadge.astro';
+import Badge from '../../../components/Badge.astro';
+import WorkList from '../../../components/WorkList.astro';
+import { FIXTURES, STATE_LABELS, type FixtureState } from '../../../dev/fixtures';
+
+export function getStaticPaths() {
+	if (!import.meta.env.DEV) return [];
+	return (Object.keys(FIXTURES) as FixtureState[]).map((state) => ({ params: { state } }));
+}
+
+const state = Astro.params.state as FixtureState;
+const data = FIXTURES[state];
+---
+
+<BaseLayout title={`break-ui: ${state}`} description="Dev-only stress test" noindex>
+	<Container class="pt-16 pb-32">
+		<h2 class="text-sm font-medium uppercase tracking-wider text-brand-100/65">ProjectCard grid</h2>
+		<div class="mt-4 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+			{data.projects.map((p, i) => <ProjectCard {...p} priority={i === 0} />)}
+		</div>
+
+		<h2 class="mt-16 text-sm font-medium uppercase tracking-wider text-brand-100/65">ServiceCard grid</h2>
+		<div class="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+			{data.services.map((s) => <ServiceCard {...s} />)}
+		</div>
+
+		<h2 class="mt-16 text-sm font-medium uppercase tracking-wider text-brand-100/65">CertBadge row</h2>
+		<div class="mt-4 flex flex-wrap gap-2">
+			{data.certs.map((c) => <CertBadge {...c} />)}
+		</div>
+
+		<div class="mt-16 grid grid-cols-1 gap-8 lg:grid-cols-2">
+			<div class="rounded-2xl border border-brand-600/50 bg-brand-700/50 p-6">
+				<p class="text-sm font-semibold text-brand-50">Work</p>
+				<WorkList items={data.work} />
+			</div>
+			<div class="rounded-2xl border border-brand-600/50 bg-brand-700/50 p-6">
+				<p class="text-sm font-semibold text-brand-50">Skills</p>
+				<div class="mt-2 flex flex-wrap gap-2">
+					{data.skills.map((s) => <Badge size="sm">{s}</Badge>)}
+				</div>
+			</div>
+		</div>
+	</Container>
+
+	<nav
+		aria-label="Fixture"
+		style="position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:100;display:flex;gap:2px;padding:3px;border-radius:999px;background:#e5e5e5;font:500 12px/1 system-ui,sans-serif;box-shadow:0 2px 8px rgb(0 0 0/.3)"
+	>
+		{(Object.keys(STATE_LABELS) as FixtureState[]).map((s) => (
+			<a
+				href={`/dev/break-ui/${s}/`}
+				style={`padding:6px 8px;border-radius:999px;text-decoration:none;white-space:nowrap;color:#111;${s === state ? 'background:#fff;box-shadow:0 1px 2px rgb(0 0 0/.15)' : ''}`}
+			>
+				{STATE_LABELS[s]}
+			</a>
+		))}
+	</nav>
+</BaseLayout>

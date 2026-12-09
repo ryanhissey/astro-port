@@ -13,7 +13,7 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 <BaseLayout title={title} description={description}>
 	<Container class="pt-16 sm:pt-24">
 		<div class="max-w-2xl mx-auto">
-			<a href="/articles" class="group mb-8 inline-flex items-center gap-2 text-sm text-brand-100/70 transition hover:text-brand-200">
+			<a href="/articles" class="group mb-8 inline-flex items-center gap-2 text-sm text-brand-100/70 transition-colors hover:text-brand-200">
 				<svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="h-4 w-4 stroke-current">
 					<path d="M7.25 11.25 3.75 8m0 0 3.5-3.25M3.75 8h8.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
 				</svg>
@@ -30,7 +30,7 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 							</span>
 						)}
 					</div>
-					<h1 class="mt-4 text-4xl font-bold tracking-tight text-white sm:text-5xl">
+					<h1 class="mt-4 text-4xl font-bold tracking-tight text-white wrap-break-word sm:text-5xl">
 						{title}
 					</h1>
 				</header>
