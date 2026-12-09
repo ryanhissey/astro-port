@@ -13,6 +13,12 @@
   --color-brand-600: #191F4D;
   --color-brand-700: #111534;
   --color-brand-800: #0B0F24;
+
+  /* Motion: strong curves (built-in CSS easings are too weak) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --default-transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 /* Waving hand animation */
@@ -26,8 +32,11 @@
   70% { transform: rotate(0deg); }
 }
 
-.animate-wave {
-  animation: wave 2.5s ease-in-out infinite;
+/* Two waves to greet, then rest: an endless loop beside the headline pulls focus */
+@media (prefers-reduced-motion: no-preference) {
+  .animate-wave {
+    animation: wave 2.5s ease-in-out 2;
+  }
 }
 
 /* Typewriter animation */
@@ -41,11 +50,14 @@
   50% { border-color: var(--color-brand-200); }
 }
 
-.animate-typewriter {
-  width: 0;
-  animation:
-    typewriter 1.2s steps(12) 0.5s forwards,
-    blink-caret 0.75s step-end infinite;
+/* Reduced motion: static text, no caret. Otherwise type it out, blink a few times, then the caret goes away. */
+@media (prefers-reduced-motion: no-preference) {
+  .animate-typewriter {
+    width: 0;
+    animation:
+      typewriter 1.2s steps(12) 0.5s forwards,
+      blink-caret 0.75s step-end 4 forwards;
+  }
 }
 
 /* Background nebula haze */
@@ -79,6 +91,35 @@
 .bg-noise {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 128px 128px;
+}
+
+/* Mobile platform baseline */
+html {
+  -webkit-tap-highlight-color: transparent; /* we give every control its own :active state */
+  -webkit-text-size-adjust: 100%; /* no font inflation in landscape */
+}
+
+a, button, [role="button"] {
+  touch-action: manipulation; /* no double-tap-zoom wait before click */
+}
+
+button, [role="button"] {
+  -webkit-user-select: none;
+  user-select: none; /* long-press shouldn't select control labels */
+}
+
+/* Typographic polish: no orphaned last words in headings, fewer ragged paragraph endings */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Horizontal swipes inside code blocks shouldn't chain into back/forward navigation */
+.prose pre {
+  overscroll-behavior-x: contain;
 }
 
 /* Base styles for dark-only theme */
